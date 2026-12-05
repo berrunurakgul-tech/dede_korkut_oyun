@@ -1,0 +1,25 @@
+
+{
+  "name": "Dede Korkut | Kayıp Hikâyenin İzinde",
+  "short_name": "Dede Korkut",
+  "description": "Dede Korkut hikâyelerini keşfet ve öğren.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#10251d",
+  "theme_color": "#10251d",
+  "orientation": "portrait",
+  "icons": [
+  {
+    "src": "icons/icon-192.png",
+    "sizes": "192x192",
+    "type": "image/png",
+    "purpose": "any"
+  },
+  {
+    "src": "icons/icon-512.png",
+    "sizes": "512x512",
+    "type": "image/png",
+    "purpose": "any"
+  }
+]
+}

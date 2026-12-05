@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#10251d">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10251d">
+    <title>Dede Korkut | Kayıp Hikâyenin İzinde</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="welcome-screen" id="welcomeScreen">
+        <div class="ornament">✦ ❖ ✦</div>
+        <p class="subtitle">OĞUZLARIN KADİM HİKÂYELERİ</p>
+        <h1>DEDE KORKUT</h1>
+        <h2>Kayıp Hikâyenin İzinde</h2>
+        <div class="divider">✧ ━━━━━━━━━ ✧</div>
+
+        <p class="description">
+            Bir zamanlar sözün kılıçtan keskin,
+            yiğitliğin destanlardan büyük olduğu
+            topraklarda bir hikâye kayboldu.
+            Onu yeniden bulmaya hazır mısın?
+        </p>
+
+        <button id="startButton">MACERAYA BAŞLA</button>
+        <p class="footer">SÖZÜN VE DESTANIN İZİNDE</p>
+    </main>
+
+    <main class="map-screen hidden" id="mapScreen">
+
+        <header class="map-header">
+            <p class="subtitle">OĞUZLARIN DİYARINA HOŞ GELDİN</p>
+            <h1>GÖREV HARİTASI</h1>
+            <p>Her iz seni kayıp destana biraz daha yaklaştıracak.</p>
+        </header>
+
+        <section class="player-panel">
+            <div>
+    <span>OYUNCU</span>
+    <h3>Genç Ozan</h3>
+    <p id="playerTitle">Oğuz Yoldaşı</p>
+</div>
+            <div>
+                <span>SEVİYE</span>
+                <h3 id="level">1</h3>
+            </div>
+            <div>
+                <span>TECRÜBE</span>
+                <h3 id="xp">0 XP</h3>
+            </div>
+        </section>
+       
+        <button id="openCollectionButton" class="collection-button">
+            📚 KÜLTÜR KOLEKSİYONUM
+        </button>
+
+        <section class="missions">
+
+
+            <article class="mission available" data-mission="0">
+                <span class="mission-icon">📜</span>
+                <div>
+                    <span class="mission-status">AÇIK</span>
+                    <h3>İlk İz: Hikâyeyi Tanı</h3>
+                    <p>Kaybolan destanın ilk parçalarını bul.</p>
+                </div>
+                <button class="mission-button" data-index="0">BAŞLA</button>
+            </article>
+
+            <article class="mission locked" data-mission="1">
+                <span class="mission-icon">🔍</span>
+                <div>
+                    <span class="mission-status">KİLİTLİ</span>
+                    <h3>İkinci İz: Olayların Ardındaki Anlam</h3>
+                    <p>Olayların ve karakterlerin sırlarını çöz.</p>
+                </div>
+                <button class="mission-button" disabled>KİLİTLİ</button>
+            </article>
+
+            <article class="mission locked" data-mission="2">
+                <span class="mission-icon">🧠</span>
+                <div>
+                    <span class="mission-status">KİLİTLİ</span>
+                    <h3>Üçüncü İz: Canın Bedeli</h3>
+                    <p>Bilgeliğini ve yorumlama yeteneğini göster.</p>
+                </div>
+                <button class="mission-button" disabled>KİLİTLİ</button>
+            </article>
+
+            <article class="mission locked" data-mission="3">
+                <span class="mission-icon">🏹</span>
+                <div>
+                    <span class="mission-status">KİLİTLİ</span>
+                    <h3>Dördüncü İz: Sadakatin Sınavı</h3>
+                    <p>Öğrendiklerini bir araya getir.</p>
+                </div>
+                <button class="mission-button" disabled>KİLİTLİ</button>
+            </article>
+
+        </section>
+
+        <button id="openFinalExamButton" class="collection-button">
+            🏆 BİLGE DEDE'NİN FİNAL SINAVI
+        </button>
+
+        <button class="back-button" id="backButton">← ANA EKRANA DÖN</button>
+
+    </main>
+
+<section class="story-screen hidden" id="finalExamScreen">
+    <button class="back-button" id="finalExamBackButton">
+        ← GÖREV HARİTASINA DÖN
+    </button>
+
+    <div class="story-heading">
+        <p class="subtitle">BİLGE DEDE'NİN HUZURUNDA</p>
+        <h1>FİNAL SINAVI</h1>
+        <p>Dört destandan öğrendiklerini bir araya getir.</p>
+    </div>
+
+    <div class="quiz-card" id="finalExamQuizCard">
+        <h2>🏆 Bilgeliğini Kanıtla</h2>
+        <p id="finalQuestionNumber">Soru 1 / 8</p>
+        <h3 id="finalQuestionText"></h3>
+        <div id="finalAnswerOptions"></div>
+        <p id="finalFeedback"></p>
+        <button id="finalNextQuestionButton" class="hidden">
+            SONRAKİ SORU →
+        </button>
+    </div>
+
+    <div id="finalExamComplete" class="story-card hidden">
+        <h2>DESTANIN SONUNA ULAŞTIN!</h2>
+        <p id="finalExamScore"></p>
+        <p id="finalExamMessage"></p>
+        <button id="finalExamReturnButton">
+            GÖREV HARİTASINA DÖN
+        </button>
+    </div>
+</section>
+
+    <section class="collection-screen hidden" id="collectionScreen">
+
+    <button class="back-button" id="collectionBackButton">
+        ← GÖREV HARİTASINA DÖN
+    </button>
+
+    <div class="story-heading">
+        <p class="subtitle">BİLGE DEDE'NİN HAZİNESİ</p>
+        <h1>KÜLTÜR KOLEKSİYONUM</h1>
+        <p>Keşfettiğin bilgileri burada sakla.</p>
+    </div>
+
+    <div class="collection-counter">
+        <h2>📜 Keşfedilen Kartlar</h2>
+        <p id="collectionCount">0 / 6 KART</p>
+    </div>
+<div class="collection-progress">
+    <div class="collection-progress-track">
+        <div id="collectionProgressBar" class="collection-progress-fill"></div>
+    </div>
+    <p id="collectionProgressText">0% TAMAMLANDI</p>
+</div>
+    <div id="collectionGrid" class="collection-grid">
+    </div>
+<div id="cardModal" class="card-modal hidden">
+    <div class="card-modal-content">
+        <button id="closeCardModal" class="close-modal">✕</button>
+        <div id="modalCardContent"></div>
+    </div>
+</div>
+</section>
+<section class="story-screen hidden" id="storyScreen">
+
+    <button class="back-button" id="storyBackButton">
+        ← GÖREV HARİTASINA DÖN
+    </button>
+
+   <div class="story-heading">
+    <p class="subtitle" id="storySubtitle">BİRİNCİ DESTAN</p>
+    <h1 id="storyTitle">BOĞAÇ HAN</h1>
+    <p id="storyDescription">Bir yiğidin adını kazandığı destan...</p>
+</div>
+
+   <div class="story-card">
+    <h2>📜 Destanı Keşfet</h2>
+
+    <div id="storyContent">
+        <p>
+            Oğuzların yaşadığı eski zamanlarda Dirse Han'ın
+            bir çocuğu yoktu. Bu durum onu üzüyordu.
+            Eşi, ona bir şölen düzenlemesini ve ihtiyaç
+            sahiplerini sevindirmesini önerdi.
+        </p>
+
+        <p>
+            Zaman geçti ve Dirse Han'ın bir oğlu dünyaya
+            geldi. Yıllar sonra Bayındır Han'ın düzenlediği
+            bir şölende genç delikanlı, azgın bir boğayla
+            karşı karşıya geldi. Cesaretini göstererek
+            boğayı alt etmeyi başardı.
+        </p>
+
+        <p>
+            Bu yiğitliği gören Dede Korkut, ona
+            Boğaç adını verdi. Çünkü Oğuz geleneğinde
+            ad kazanmak, gösterilen yiğlikle anlam
+            kazanıyordu.
+        </p>
+    </div>
+
+    <div class="story-note" id="storyNote">
+        ✧ Düşün: Bir insanın kimliği yalnızca
+        doğuştan gelen özellikleriyle mi,
+        yoksa yaptıklarıyla mı şekillenir?
+    </div>
+</div>
+
+    <div class="quiz-card" id="quizCard">
+
+        <h2>🧠 Bilgenin Soruları</h2>
+
+        <p id="questionNumber">Soru 1 / 3</p>
+
+        <h3 id="questionText"></h3>
+
+        <div id="answerOptions"></div>
+
+        <p id="feedback"></p>
+
+        <button id="nextQuestionButton" class="hidden">
+            SONRAKİ SORU →
+        </button>
+
+    </div>
+
+    <div id="storyComplete" class="story-card hidden">
+        <h2>🏆 Destanın İlk İzini Buldun!</h2>
+        <p>Boğaç Han'ın hikâyesini başarıyla tamamladın.</p>
+        <p>Ödülün: 100 XP</p>
+        <button id="finishStoryButton">GÖREV HARİTASINA DÖN</button>
+    </div>
+
+</section>
+
+
+<div id="promotionModal" class="promotion-modal hidden">
+    <div class="promotion-content">
+
+        <div class="promotion-symbol">⚔️</div>
+
+        <p class="promotion-subtitle">BİLGE DEDE'NİN HUZURUNDA</p>
+
+        <h2>ADIN ANILDI!</h2>
+
+        <div class="promotion-divider"></div>
+
+        <p id="promotionMessage"></p>
+
+        <h3 id="promotionTitle"></h3>
+
+        <button id="promotionCloseButton">
+            YOLUMA DEVAM EDEYİM
+        </button>
+
+    </div>
+</div>
+ <script src="app.js"></script>
+<script>
+    if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./service-worker.js")
+            .then(() => console.log("Uygulama servisi hazır!"))
+            .catch(error => console.error("Servis hatası:", error));
+    }
+</script>
+</body>
+</html>
